@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>HappyBirthday</title>
+  <link rel="stylesheet" href="./css/normalizel.css">
+  <link rel="stylesheet" href="./css/stylel.css" media="screen" type="text/css" />
+
+</head>
+
+<body>
+  <canvas id="pinkboard" width="100vw" height="100vh"></canvas>
+  <canvas class="canvas"></canvas>
+  <div class="help">?</div>
+  <div class="ui">
+    <input class="ui-input" type="text" />
+    <span class="ui-return">↵</span>
+  </div>
+
+  <div class="overlay">
+    <div class="tabs">
+      <div class="tabs-labels"><span class="tabs-label">Commands</span><span class="tabs-label">Info</span><span
+          class="tabs-label">Share</span></div>
+
+      <div class="tabs-panels">
+        <ul class="tabs-panel commands">
+          <li class="commands-item"><span class="commands-item-title">Text</span><span class="commands-item-info"
+              data-demo="Hello :)">Type anything</span><span class="commands-item-action">Demo</span></li>
+          <li class="commands-item"><span class="commands-item-title">Countdown</span><span class="commands-item-info"
+              data-demo="#countdown 10">#countdown<span class="commands-item-mode">number</span></span><span
+              class="commands-item-action">Demo</span></li>
+          <li class="commands-item"><span class="commands-item-title">Time</span><span class="commands-item-info"
+              data-demo="#time">#time</span><span class="commands-item-action">Demo</span></li>
+          <li class="commands-item"><span class="commands-item-title">Rectangle</span><span class="commands-item-info"
+              data-demo="#rectangle 30x15">#rectangle<span class="commands-item-mode">width x height</span></span><span
+              class="commands-item-action">Demo</span></li>
+          <li class="commands-item"><span class="commands-item-title">Circle</span><span class="commands-item-info"
+              data-demo="#circle 25">#circle<span class="commands-item-mode">diameter</span></span><span
+              class="commands-item-action">Demo</span></li>
+
+          <li class="commands-item commands-item--gap"><span class="commands-item-title">Animate</span><span
+              class="commands-item-info" data-demo="The time is|#time|#countdown 3|#icon thumbs-up"><span
+                class="commands-item-mode">command1</span>&nbsp;|<span
+                class="commands-item-mode">command2</span></span><span class="commands-item-action">Demo</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="./js/music.js"></script>
+  <script src="./js/indexl.js"></script>
+  <script src="./js/mydemo6.js"></script>
+  <script>
+    var texts = ['happy birthday', '天天开心', '❤️'];
+    fillText(document.getElementById('pinkboard'), texts)
+    document.addEventListener("DOMContentLoaded", () => {
+      // 读取本地存储的播放状态
+      const savedState = localStorage.getItem(STORAGE_KEY);
+      if (savedState) {
+        const { isPlaying } = JSON.parse(savedState);
+        // 如果是播放状态，且有用户主动播放标记（通过localStorage传递）
+        if (isPlaying) {
+          // 延迟500ms确保audio实例初始化完成
+          setTimeout(() => {
+            if (audio && audioContext) {
+              audioContext.resume().then(() => audio.play()).catch(err => {
+                console.log("新页面恢复播放需用户交互，显示播放按钮");
+                // 可选：新页面显示一个播放按钮，让用户点击续播
+                // document.getElementById("resume-btn").style.display = "block";
+              });
+            }
+          }, 500);
+        }
+      }
+    });
+  </script>
+</body>
+<style>
+  #pinkboard {
+    z-index: -1;
+    /* 层级设为负数，放在所有内容下方 */
+    position: fixed;
+    /* 固定定位，铺满屏幕且不跟随滚动 */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    /* 视口宽度 100% */
+    height: 100vh;
+    /* 视口高度 100% */
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    background-color: black;
+  }
+</style>
+
+</html>
